@@ -1,36 +1,56 @@
-# asdf-plugin-template [![Build](https://github.com/asdf-vm/asdf-plugin-template/actions/workflows/build.yml/badge.svg)](https://github.com/asdf-vm/asdf-plugin-template/actions/workflows/build.yml) [![Lint](https://github.com/asdf-vm/asdf-plugin-template/actions/workflows/lint.yml/badge.svg)](https://github.com/asdf-vm/asdf-plugin-template/actions/workflows/lint.yml)
+# asdf-dart-sass [![Build](https://github.com/nakamiri/asdf-dart-sass/actions/workflows/build.yml/badge.svg)](https://github.com/nakamiri/asdf-dart-sass/actions/workflows/build.yml) [![Lint](https://github.com/nakamiri/asdf-dart-sass/actions/workflows/lint.yml/badge.svg)](https://github.com/nakamiri/asdf-dart-sass/actions/workflows/lint.yml)
 
-This is an [asdf-vm plugin](https://asdf-vm.com/#/plugins-create) template with CI to run [Shellcheck](https://github.com/koalaman/shellcheck) and testing with the [asdf test GitHub Action](https://github.com/asdf-vm/actions).
+asdf plugin for [`dart-sass`](https://github.com/sass/dart-sass), downloading prebuilt binaries from the official GitHub releases.
+
+## Installation
+
+```shell
+asdf plugin add dart-sass https://github.com/nakamiri/asdf-dart-sass.git
+```
 
 ## Usage
 
-1. [Generate](https://github.com/asdf-vm/asdf-plugin-template/generate) a new repository based on this template.
-1. Clone it and run `bash setup.bash`.
-1. Force push to your repo: `git push --force-with-lease`.
-1. Adapt your code at the TODO markers. To find the markers: `git grep TODO`.
-1. To develop your plugin further, please read [the plugins create section of the docs](https://asdf-vm.com/plugins/create.html).
+```shell
+# Show all available versions
+asdf list-all dart-sass
 
->A feature of this plugin-template when hosted on GitHub is the use of [release-please](https://github.com/googleapis/release-please), an automated release tool. It leverages [Conventional Commit messages](https://www.conventionalcommits.org/) to determine semver release type, see the [documentation](https://github.com/googleapis/release-please).
+# Install the latest stable release
+asdf install dart-sass latest
 
-## Contributing
+# Select the version you want to use
+asdf global dart-sass latest
+```
 
-Contributions welcome!
+Verify the installation with `sass --version`.
 
-1. Install `asdf` tools
+## Dependencies
 
-    ```shell
-    asdf plugin add shellcheck https://github.com/luizm/asdf-shellcheck.git
-    asdf plugin add shfmt https://github.com/luizm/asdf-shfmt.git
-    asdf install
-    ```
+- `bash`
+- `curl`
+- `tar`
+- `unzip` (only required when targeting a Windows archive through `ASDF_DART_SASS_PLATFORM`)
 
-1. Develop!
+## Configuration
 
-1. Lint & Format
+The plugin automatically picks the matching release for the current operating system and CPU architecture. To override it explicitly, set the environment variable before installing:
 
-    ```shell
-    ./scripts/format.bash
-    ./scripts/lint.bash
-    ```
+```shell
+export ASDF_DART_SASS_PLATFORM=linux-arm64
+```
 
-1. PR changes
+Accepted values: `linux-x64`, `linux-arm64`, `macos-x64`, `macos-arm64`. Windows native platforms are not supported; use WSL or another Unix-like environment if necessary.
+
+## Development
+
+```shell
+asdf plugin add shellcheck https://github.com/luizm/asdf-shellcheck.git
+asdf plugin add shfmt https://github.com/luizm/asdf-shfmt.git
+asdf install
+
+scripts/format.bash
+scripts/lint.bash
+```
+
+## License
+
+[MIT](LICENSE)
